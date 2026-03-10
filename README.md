@@ -1,0 +1,31 @@
+# 📱 Flutter Mini Katalog Uygulaması
+
+Bu proje, mobil uygulama geliştirme eğitimi kapsamında hazırlanan, temel Flutter bileşenlerini ve navigasyon yapılarını içeren bir katalog uygulamasıdır.
+
+## 👤 Hazırlayan
+**İsim Soyisim:** Ebru ÖRDEK ALTUNER  
+**Bölüm:** Bilgisayar Programcılığı / Endüstri Mühendisi
+
+## 🚀 Proje Özellikleri
+Uygulama, modern bir e-ticaret arayüzü standartlarına uygun olarak aşağıdaki teknik özellikleri barındırmaktadır:
+
+- **GridView Mimarisi:** Ana sayfada ürünlerin yan yana ikili kartlar şeklinde listelenmesi.
+- **Dinamik Navigasyon:** Ürün kartlarına tıklandığında `Navigator.push` ile detay sayfasına geçiş.
+- **Veri Aktarımı (Route Arguments):** Seçilen ürüne ait bilgilerin (isim, fiyat, açıklama) detay sayfasına taşınması.
+- **Kullanıcı Etkileşimi:** "Add to Cart" butonu ile tetiklenen `SnackBar` bildirimleri.
+- **Modern UI:** Material 3 standartlarında, banner ve kart tasarımlı arayüz.
+
+## 🛠️ Teknik Gözlemler ve Notlar
+Geliştirme sürecinde emülatör üzerinde yapılan testlerde, harici ağlardan çekilen bazı görsel kaynaklarında (`NetworkImage`) HTTP 404 hataları gözlemlenmiştir. 
+- Kod mimarisi görselleri render edecek şekilde eksiksiz kurulmuştur.
+- Hata yönetimini test etmek adına `errorBuilder` yapıları entegre edilmiştir.
+- Üst banner görselinin başarılı şekilde yüklenmesi, uygulamanın ağ erişiminin çalıştığını doğrulamaktadır.
+
+## 📸 Ekran Görüntüleri
+*(Buraya emülatördeki o banner'lı ekran görüntüsünü ekleyebilirsiniz)*
+
+## 📦 Kurulum
+Projeyi yerelinizde çalıştırmak için:
+1. Depoyu klonlayın: `git clone [REPO_URL]`
+2. Bağımlılıkları yükleyin: `flutter pub get`
+3. Uygulamayı başlatın: `flutter run`
