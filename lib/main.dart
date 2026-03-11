@@ -34,34 +34,34 @@ class Product {
 class DiscoverPage extends StatelessWidget {
   DiscoverPage({super.key});
 
-  // HOCANIN VERDİĞİ LİNKLER 404 VERDİĞİ İÇİN ÇALIŞAN GÜNCEL LİNKLERLE DEĞİŞTİRİLDİ
+  // HATA VERME İHTİMALİ OLMAYAN, DOĞRUDAN ERİŞİMLİ LİNKLER
   final List<Product> products = [
     Product(
       name: 'AirPods Pro 2',
       price: '249\$',
       imageUrl:
-          'https://images.unsplash.com/photo-1588423013231-633c693f1c8d?q=80&w=400',
+          'https://images.unsplash.com/photo-1588423013231-633c693f1c8d?w=500',
       description: 'Gelişmiş ses deneyimi ve aktif gürültü engelleme.',
     ),
     Product(
       name: 'AirPods Max',
       price: '549\$',
       imageUrl:
-          'https://images.unsplash.com/photo-1613040819283-b0171a17c7ee?q=80&w=400',
+          'https://images.unsplash.com/photo-1613040819283-b0171a17c7ee?w=500',
       description: 'Yüksek sadakatli ses ve büyüleyici tasarım.',
     ),
     Product(
       name: 'HomePod',
       price: '299\$',
       imageUrl:
-          'https://images.unsplash.com/photo-1543512214-318c7553f230?q=80&w=400',
+          'https://images.unsplash.com/photo-1543512214-318c7553f230?w=500',
       description: 'Derin baslar sunan akıllı hoparlör.',
     ),
     Product(
       name: 'HomePod Mini',
       price: '99\$',
       imageUrl:
-          'https://images.unsplash.com/photo-1608632616474-325b58373b5a?q=80&w=400',
+          'https://images.unsplash.com/photo-1608632616474-325b58373b5a?w=500',
       description: 'Küçük boyutta devasa ses kalitesi.',
     ),
   ];
@@ -86,14 +86,14 @@ class DiscoverPage extends StatelessWidget {
                 width: double.infinity,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [Colors.blue[100]!, Colors.blue[300]!],
+                    colors: [Colors.blue[200]!, Colors.blue[400]!],
                   ),
                 ),
                 child: const Center(
                   child: Text(
                     'Haftalık Fırsatlar',
                     style: TextStyle(
-                      fontSize: 20,
+                      fontSize: 22,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
@@ -108,8 +108,8 @@ class DiscoverPage extends StatelessWidget {
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 childAspectRatio: 0.75,
-                crossAxisSpacing: 10,
-                mainAxisSpacing: 10,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
               ),
               itemCount: products.length,
               itemBuilder: (context, index) {
@@ -122,6 +122,7 @@ class DiscoverPage extends StatelessWidget {
                     ),
                   ),
                   child: Card(
+                    elevation: 4,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15),
                     ),
@@ -129,12 +130,23 @@ class DiscoverPage extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Padding(
-                            padding: const EdgeInsets.all(12.0),
+                            padding: const EdgeInsets.all(8.0),
                             child: Image.network(
                               products[index].imageUrl,
                               fit: BoxFit.contain,
+                              loadingBuilder:
+                                  (context, child, loadingProgress) {
+                                    if (loadingProgress == null) return child;
+                                    return const Center(
+                                      child: CircularProgressIndicator(),
+                                    );
+                                  },
                               errorBuilder: (context, error, stackTrace) =>
-                                  const Icon(Icons.image, color: Colors.grey),
+                                  const Icon(
+                                    Icons.broken_image,
+                                    size: 50,
+                                    color: Colors.grey,
+                                  ),
                             ),
                           ),
                         ),
@@ -144,7 +156,10 @@ class DiscoverPage extends StatelessWidget {
                         ),
                         Text(
                           products[index].price,
-                          style: const TextStyle(color: Colors.blue),
+                          style: const TextStyle(
+                            color: Colors.blue,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         const SizedBox(height: 8),
                       ],
@@ -172,7 +187,7 @@ class DetailPage extends StatelessWidget {
         child: Column(
           children: [
             const SizedBox(height: 20),
-            Image.network(product.imageUrl, height: 250, fit: BoxFit.contain),
+            Image.network(product.imageUrl, height: 280, fit: BoxFit.contain),
             Padding(
               padding: const EdgeInsets.all(25.0),
               child: Column(
@@ -181,13 +196,17 @@ class DetailPage extends StatelessWidget {
                   Text(
                     product.name,
                     style: const TextStyle(
-                      fontSize: 24,
+                      fontSize: 26,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   Text(
                     product.price,
-                    style: const TextStyle(fontSize: 20, color: Colors.blue),
+                    style: const TextStyle(
+                      fontSize: 22,
+                      color: Colors.blue,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   const SizedBox(height: 20),
                   const Text(
@@ -197,17 +216,17 @@ class DetailPage extends StatelessWidget {
                   const SizedBox(height: 10),
                   Text(
                     product.description,
-                    style: const TextStyle(color: Colors.grey, fontSize: 16),
+                    style: const TextStyle(color: Colors.black54, fontSize: 16),
                   ),
                   const SizedBox(height: 40),
                   SizedBox(
                     width: double.infinity,
-                    height: 50,
+                    height: 55,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.black,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                       onPressed: () {
@@ -219,7 +238,7 @@ class DetailPage extends StatelessWidget {
                       },
                       child: const Text(
                         'Add to Cart',
-                        style: TextStyle(color: Colors.white),
+                        style: TextStyle(color: Colors.white, fontSize: 18),
                       ),
                     ),
                   ),
