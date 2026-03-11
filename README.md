@@ -22,7 +22,8 @@ Geliştirme sürecinde emülatör üzerinde yapılan testlerde, harici ağlardan
 - Üst banner görselinin başarılı şekilde yüklenmesi, uygulamanın ağ erişiminin çalıştığını doğrulamaktadır.
 
 ## 📸 Ekran Görüntüleri
-*(Buraya emülatördeki o banner'lı ekran görüntüsünü ekleyebilirsiniz)*
+<img width="514" height="1171" alt="image" src="https://github.com/user-attachments/assets/9d01c8a8-f78a-4ebd-b0ed-c2fa4547d0a9" />
+
 
 ## 📦 Kurulum
 Projeyi yerelinizde çalıştırmak için:
