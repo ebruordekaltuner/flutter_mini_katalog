@@ -23,6 +23,7 @@ Geliştirme sürecinde emülatör üzerinde yapılan testlerde, harici ağlardan
 
 ## 📸 Ekran Görüntüleri
 <img width="514" height="1171" alt="image" src="https://github.com/user-attachments/assets/9d01c8a8-f78a-4ebd-b0ed-c2fa4547d0a9" />
+<img width="526" height="1063" alt="Ekran görüntüsü 2026-03-11 225816" src="https://github.com/user-attachments/assets/418293a1-7b82-4a41-a18e-689ba85d3acc" />
 
 
 ## 📦 Kurulum
